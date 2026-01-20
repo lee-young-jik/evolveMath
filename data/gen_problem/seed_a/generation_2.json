@@ -1,0 +1,87 @@
+[
+  {
+    "statement": "The parameter \\\\(\\\\alpha = \\\\frac{205}{69}\\\\) arises in the asymptotic limit \\\\[\\\\lim_{n\\\\to\\\\infty} \\\\int_{[0,n]} \\\\left(1+\\\\frac{\\\\alpha}{n}x\\\\right)^{-\\\\frac{n}{\\\\alpha} \\\\cdot 69} e^{-\\\\frac{6}{7}x}\\\\,dx = \\\\frac{7}{1441}.\\\\] Evaluate the integral \\\\[I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\alpha i)^{8}}\\\\,dx,\\\\] where \\\\[P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840.\\\\] If the value of the integral is \\\\(I = a + bi\\\\), compute \\\\(\\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor\\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for poles of finite order"
+    ],
+    "id": "cross_WSJ-1_KHK-2_304",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9."
+  },
+  {
+    "statement": "Find the prime number closest to the integer $N = a^4 + b^4 + c^4$, where $a$, $b$, $c$ are natural numbers satisfying\\n\\\\[\\\\begin{cases} a + b + c = 151 \\\\\\\\ a^{2} + b^{2} + c^{2} = 10939 \\\\\\\\ a^{3} + b^{3} + c^{3} = 957871 \\\\end{cases}\\\\]\\nLet this prime be $P$.\\n\\nEvaluate the integral\\n\\\\[ I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\frac{205}{69}i)^{8}}\\\\,dx, \\\\]\\nwhere\\n\\\\[ P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840. \\\\]\\n\\nIf $I = a + bi$, compute $V = \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor$.\\n\\nThe required value is $P + V$.",
+    "answer": "89909692",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Solve the system using Newton-Girard formulae or the cubic equation to find $a=21$, $b=33$, $c=97$; compute $N=89909683$, which is prime so $P=N$. For the integral, apply the residue theorem in the upper half-plane: $I=2\\\\pi i \\\\times \\\\mathrm{Res}_{z_0}$, where $\\\\mathrm{Res} = \\\\frac{1}{7!} \\\\left( P(z) e^{iz} \\\\right)^{(7)}(z_0)$; use Leibniz rule to compute the seventh derivative, evaluate numerically to find $V=9$; thus $P+V=89909692$.",
+    "theorems_used": [
+      "Newton-Girard formulae",
+      "Residue theorem",
+      "Leibniz rule for higher derivatives"
+    ],
+    "id": "cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278",
+    "parent_ids": [
+      "cross_LHE-1_JHB-5_943",
+      "cross_WSJ-1_KHK-2_890"
+    ],
+    "type": "crossover_easy",
+    "code": "",
+    "solution": "Solve the system using Newton-Girard formulae or the cubic equation to find $a=21$, $b=33$, $c=97$; compute $N=89909683$, which is prime so $P=N$. For the integral, apply the residue theorem in the upper half-plane: $I=2\\\\pi i \\\\times \\\\mathrm{Res}_{z_0}$, where $\\\\mathrm{Res} = \\\\frac{1}{7!} \\\\left( P(z) e^{iz} \\\\right)^{(7)}(z_0)$; use Leibniz rule to compute the seventh derivative, evaluate numerically to find $V=9$; thus $P+V=89909692$."
+  },
+  {
+    "statement": "Let $a$, $b$, $c$ be natural numbers satisfying\\n\\\\[\\\\begin{cases} a+b+c = 151 \\\\\\\\ a^{2}+b^{2}+c^{2} = 10939 \\\\\\\\ a^{3}+b^{3}+c^{3} = 957871 \\\\end{cases}\\\\]\\nLet $Q(x)=(x-a)(x-b)(x-c)$. Evaluate the integral\\n\\\\[ I = \\\\int_{-\\\\infty}^{\\\\\\infty} \\\\frac{Q(x)\\\\, e^{ix}}{\\\\left(x - \\\\frac{205}{69}i\\\\right)^{4}}\\\\,dx. \\\\]\\nIf $I = \\\\alpha + \\\\beta i$, compute $\\\\lfloor 10\\\\alpha \\\\rfloor + \\\\lfloor \\\\beta \\\\rfloor$.",
+    "answer": "-36330",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Apply the residue theorem: close in the upper half-plane, $I=2\\\\pi i \\\\cdot \\\\operatorname{Res}_{z_0}(f,z_0)$ with $z_0=\\\\frac{205}{69}i$, pole order 4. Residue is $\\\\frac{1}{3!} \\\\frac{d^3}{dz^3}[Q(z)e^{iz}]|_{z_0}$, expanded via Leibniz rule as $\\\\frac{e^{iz_0}}{6} \\\\sum_{k=0}^3 \\\\binom{3}{k} Q^{(k)}(z_0) i^{3-k}$. Use Newton-Girard formulae on power sums to find $Q(x)=x^3-151x^2+5931x-67221$, compute derivatives $Q,Q',Q'',Q'''$ at $z_0$, evaluate numerically for $\\\\alpha,\\\\beta$.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Newton-Girard Formulae",
+      "Leibniz rule"
+    ],
+    "id": "cross_cross_WSJ-1_KHK-2_890_LHE-1_931",
+    "parent_ids": [
+      "cross_WSJ-1_KHK-2_890",
+      "LHE-1"
+    ],
+    "type": "crossover_easy",
+    "code": "",
+    "solution": "Apply the residue theorem: close in the upper half-plane, $I=2\\\\pi i \\\\cdot \\\\operatorname{Res}_{z_0}(f,z_0)$ with $z_0=\\\\frac{205}{69}i$, pole order 4. Residue is $\\\\frac{1}{3!} \\\\frac{d^3}{dz^3}[Q(z)e^{iz}]|_{z_0}$, expanded via Leibniz rule as $\\\\frac{e^{iz_0}}{6} \\\\sum_{k=0}^3 \\\\binom{3}{k} Q^{(k)}(z_0) i^{3-k}$. Use Newton-Girard formulae on power sums to find $Q(x)=x^3-151x^2+5931x-67221$, compute derivatives $Q,Q',Q'',Q'''$ at $z_0$, evaluate numerically for $\\\\alpha,\\\\beta$."
+  },
+  {
+    "statement": "**New Problem (ID: AC-3-easier):**  \\nFor positive integers $a,b,c$ we say that the triple $(a,b,c)$ is *cyclically divisible* if  \\n\\\\[  \\n\\\\frac{a+1}{b}, \\\\quad \\\\frac{b+1}{c}, \\\\quad \\\\frac{c+1}{a}  \\n\\\\]  \\nare all integers.  \\n\\nLet $\\\\mathcal{T}$ be the set of cyclically divisible triples $(a,b,c)$ with $1 \\\\le a,b,c \\\\le 5$. Determine $|\\\\mathcal{T}|$.",
+    "answer": "10",
+    "solution": "By enumerating all $5^3=125$ triples and checking the divisibility conditions $(a+1)\\\\%b==0$, $(b+1)\\\\%c==0$, $(c+1)\\\\%a==0$, the satisfying triples are: (1,1,1), (1,1,2), (1,2,1), (1,2,3), (2,1,1), (2,3,1), (3,1,2), (3,4,5), (4,5,3), (5,3,4). Thus, $|\\\\mathcal{T}|=10$.",
+    "id": "mut_easy_mut_easy_AC-3_729_522",
+    "parent_ids": [
+      "mut_easy_AC-3_729"
+    ],
+    "type": "mutation_easy",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium"
+  },
+  {
+    "statement": "Find $a^5 + b^5 + c^5 + d^5$ for natural numbers $a, b, c, d$ satisfying:\\n$$\\n\\\\begin{cases}\\n a + b + c + d = 151 \\\\\\\\\\n a^2 + b^2 + c^2 + d^2 = 7989 \\\\\\\\\\n a^3 + b^3 + c^3 + d^3 = 511201 \\\\\\\\\\n a^4 + b^4 + c^4 + d^4 = 35858673\\n\\\\end{cases}\\n$$",
+    "answer": "2624775001",
+    "solution": "Use Newton's identities to compute the elementary symmetric sums $e_1, e_2, e_3, e_4$ from power sums $p_1=151$, $p_2=7989$, $p_3=511201$, $p_4=35858673$:\\n$e_1 = p_1 = 151$\\n$e_2 = (e_1 p_1 - p_2)/2 = 7406$\\n$e_3 = (p_3 - e_1 p_2 + e_2 p_1)/3 = 141056$\\n$e_4 = (e_1 p_3 - e_2 p_2 + e_3 p_1 - p_4)/4 = 866400$\\nThen $p_5 = e_1 p_4 - e_2 p_3 + e_3 p_2 - e_4 p_1 = 2624775001$.",
+    "id": "mut_hard_LHE-1_816",
+    "parent_ids": [
+      "LHE-1"
+    ],
+    "type": "mutation_hard",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Hard"
+  }
+]

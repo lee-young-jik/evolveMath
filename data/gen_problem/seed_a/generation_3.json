@@ -1,0 +1,87 @@
+[
+  {
+    "statement": "The parameter \\\\(\\\\alpha = \\\\frac{205}{69}\\\\) arises in the asymptotic limit \\\\[\\\\lim_{n\\\\to\\\\infty} \\\\int_{[0,n]} \\\\left(1+\\\\frac{\\\\alpha}{n}x\\\\right)^{-\\\\frac{n}{\\\\alpha} \\\\cdot 69} e^{-\\\\frac{6}{7}x}\\\\,dx = \\\\frac{7}{1441}.\\\\] Evaluate the integral \\\\[I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\alpha i)^{8}}\\\\,dx,\\\\] where \\\\[P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840.\\\\] If the value of the integral is \\\\(I = a + bi\\\\), compute \\\\(\\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor\\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for poles of finite order"
+    ],
+    "id": "cross_WSJ-1_KHK-2_304",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9."
+  },
+  {
+    "statement": "Let $a$, $b$, $c$ be natural numbers satisfying\\n\\\\[\\\\begin{cases} a + b + c = 151 \\\\\\\\ a^{2} + b^{2} + c^{2} = 10939 \\\\\\\\ a^{3} + b^{3} + c^{3} = 957871 \\\\end{cases}\\\\]\\nLet $N = a^4 + b^4 + c^4$. Let $P$ be the prime number closest to the integer $N$.\\n\\nLet $Q(x)=(x-a)(x-b)(x-c)$. Evaluate the integral\\n\\\\[ I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{Q(x)\\\\, e^{ix}}{\\\\left(x - \\\\frac{205}{69}i\\\\right)^{4}}\\\\,dx. \\\\]\\nIf $I = \\\\alpha + \\\\beta i$, compute $V = \\\\lfloor 10\\\\alpha \\\\rfloor + \\\\lfloor \\\\beta \\\\rfloor$.\\n\\nThe required value is $P + V$.",
+    "answer": "89873353",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Use Newton identities or solve the cubic $t^3 - 151t^2 + 5931t - 67221 = 0$ to find $a=21$, $b=33$, $c=97$. Compute $N=89909683$, which is prime, so $P=N$. The integral $I = 2\\\\pi i \\\\cdot \\\\frac{1}{3!} \\\\frac{d^3}{dz^3} [Q(z) e^{iz}] \\\\big|_{z = \\\\frac{205}{69}i} \\\\approx -3632.072 - 8.919i$, so $V = \\\\lfloor -36320.72 \\\\rfloor + \\\\lfloor -8.919 \\\\rfloor = -36321 -9 = -36330$. Thus $P+V=89873353$.",
+    "theorems_used": [
+      "Newton-Girard formulae",
+      "Residue Theorem",
+      "Rouché's theorem (implicit for contour)"
+    ],
+    "id": "cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936",
+    "parent_ids": [
+      "cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278",
+      "cross_cross_WSJ-1_KHK-2_890_LHE-1_931"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Use Newton identities or solve the cubic $t^3 - 151t^2 + 5931t - 67221 = 0$ to find $a=21$, $b=33$, $c=97$. Compute $N=89909683$, which is prime, so $P=N$. The integral $I = 2\\\\pi i \\\\cdot \\\\frac{1}{3!} \\\\frac{d^3}{dz^3} [Q(z) e^{iz}] \\\\big|_{z = \\\\frac{205}{69}i} \\\\approx -3632.072 - 8.919i$, so $V = \\\\lfloor -36320.72 \\\\rfloor + \\\\lfloor -8.919 \\\\rfloor = -36321 -9 = -36330$. Thus $P+V=89873353$."
+  },
+  {
+    "statement": "Consider positive integers $a, b, c$ such that the triple $(a, b, c)$ is cyclically divisible, i.e., \\\\( \\\\frac{a+1}{b}, \\\\frac{b+1}{c}, \\\\frac{c+1}{a} \\\\) are all integers. Let $\\\\mathcal{T}$ be the set of such triples with $1 \\\\le a, b, c \\\\le 5$. Let $N = a^4 + b^4 + c^4$ for a specific triple $(a, b, c)$ that maximizes $N$. Find the prime number closest to $N$, denoted as $P$. Evaluate the integral \\\\( I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x) e^{ix}}{(x - \\\\frac{205}{69}i)^8} \\\\, dx \\\\), where \\\\( P(x) = x^7 - 14ix^6 + (85 - 60i)x^5 - (240 + 210i)x^4 + (420 - 840i)x^3 - (560 + 1680i)x^2 + (1344 - 2688i)x + 3840 \\\\). If $I = a + bi$, compute $V = \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor$. The required value is $P + V$.",
+    "answer": "89909692",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "First, determine the set $\\\\mathcal{T}$ of cyclically divisible triples $(a, b, c)$ within the given range. Calculate $N = a^4 + b^4 + c^4$ for the triple that maximizes $N$. Find the prime $P$ closest to $N$. Evaluate the integral using residue theorem or contour integration, where the pole is at $x = \\\\frac{205}{69}i$. Compute $V = \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor$ from the integral result $I = a + bi$. Finally, sum $P$ and $V$ for the answer.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Properties of Polynomials",
+      "Divisibility Rules"
+    ],
+    "id": "cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224",
+    "parent_ids": [
+      "mut_easy_mut_easy_AC-3_729_522",
+      "cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "First, determine the set $\\\\mathcal{T}$ of cyclically divisible triples $(a, b, c)$ within the given range. Calculate $N = a^4 + b^4 + c^4$ for the triple that maximizes $N$. Find the prime $P$ closest to $N$. Evaluate the integral using residue theorem or contour integration, where the pole is at $x = \\\\frac{205}{69}i$. Compute $V = \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor$ from the integral result $I = a + bi$. Finally, sum $P$ and $V$ for the answer."
+  },
+  {
+    "id": "mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553",
+    "statement": "Mutation failed",
+    "answer": "10",
+    "solution": "N/A",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium",
+    "parent_ids": [
+      "mut_easy_mut_easy_AC-3_729_522"
+    ],
+    "type": "mutation_hard"
+  },
+  {
+    "statement": "Find $a^6 + b^6 + c^6 + d^6 + e^6$ for natural numbers $a, b, c, d, e$ satisfying:\\n$$\\n\\\\begin{cases}\\na + b + c + d + e = 231 \\\\\\\\\\na^2 + b^2 + c^2 + d^2 + e^2 = 14003 \\\\\\\\\\na^3 + b^3 + c^3 + d^3 + e^3 = 997227 \\\\\\\\\\na^4 + b^4 + c^4 + d^4 + e^4 = 77752499 \\\\\\\\\\na^5 + b^5 + c^5 + d^5 + e^5 = 6386215731\\n\\\\end{cases}\\n$$",
+    "answer": "540937826363",
+    "solution": "Apply Newton-Girard formulae to compute elementary symmetric sums from power sums $p_1=231$, $p_2=14003$, $p_3=997227$, $p_4=77752499$, $p_5=6386215731$: $e_1=231$, $e_2=19679$, $e_3=769461$, $e_4=13696848$, $e_5=87805620$. Then $p_6 = e_1 p_5 - e_2 p_4 + e_3 p_3 - e_4 p_2 + e_5 p_1 = 540937826363$.",
+    "id": "mut_hard_mut_hard_LHE-1_816_889",
+    "parent_ids": [
+      "mut_hard_LHE-1_816"
+    ],
+    "type": "mutation_hard",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Hard"
+  }
+]

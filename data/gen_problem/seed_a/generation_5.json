@@ -1,0 +1,90 @@
+[
+  {
+    "statement": "The parameter \\\\(\\\\alpha = \\\\frac{205}{69}\\\\) arises in the asymptotic limit \\\\[\\\\lim_{n\\\\to\\\\infty} \\\\int_{[0,n]} \\\\left(1+\\\\frac{\\\\alpha}{n}x\\\\right)^{-\\\\frac{n}{\\\\alpha} \\\\cdot 69} e^{-\\\\frac{6}{7}x}\\\\,dx = \\\\frac{7}{1441}.\\\\] Evaluate the integral \\\\[I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\alpha i)^{8}}\\\\,dx,\\\\] where \\\\[P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840.\\\\] If the value of the integral is \\\\(I = a + bi\\\\), compute \\\\(\\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor\\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for poles of finite order"
+    ],
+    "id": "cross_WSJ-1_KHK-2_304",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_hard",
+    "code": "",663
+    "solution": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9."
+  },
+  {
+    "statement": "Let α > 0 be the unique parameter for which lim_{n→∞} ∫_{0}^{n} (1 + (α/n)x)^{-(n/α)·69} e^{-(6/7)x} dx = 7/1441; it is known that α = 205/69. Let a, b, c be natural numbers with power sums a + b + c = 151, a^2 + b^2 + c^2 = 10939, a^3 + b^3 + c^3 = 957871, and define Q(x) = (x − a)(x − b)(x − c). Define T = {(u, v, w) ∈ {1,2,3,4,5}^3 : (u+1)/v, (v+1)/w, (w+1)/u are all integers}. Let N = a^4 + b^4 + c^4 + max_{(u,v,w)∈T} (u^4 + v^4 + w^4), and let P be the prime closest to N (if equidistant, choose the smaller). Define the degree-7 polynomial P(x) = x^7 − 14i x^6 + (85 − 60i)x^5 − (240 + 210i)x^4 + (420 − 840i)x^3 − (560 + 1680i)x^2 + (1344 − 2688i)x + 3840, and set R(x) = P(x) + Q(x) (by standard coefficient addition). Consider the contour integral I = ∫_{−∞}^{∞} [R(x) e^{ix}]/(x − iα)^8 dx and write I = A + Bi. Attempt a mutation R_t(x) = R(x) + t(x − iα)^7 with integer t to force the 7th derivative of e^{iz}R_t(z) at z = iα to vanish; if such an integer t exists, set M = |t|, otherwise set M = 10. Compute S = P + ⌊10A⌋ + ⌊B⌋ + M.",
+    "answer": "89910620",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Use Newton’s identities to obtain e1, e2, e3 from the given power sums, which yield Q(x) and also p4 = a^4 + b^4 + c^4. Exhaustively check T to get max(u^4+v^4+w^4) = 962 and hence N and its nearest prime P. For I, apply the residue theorem in the upper half-plane: I = 2πi/(7!) · d^7/dz^7[e^{iz}R(z)]|_{z=iα}. Numerically evaluate this derivative to get A and B. The mutation requires t = −(1/(7! e^{iα i})) d^7/dz^7[e^{iz}R(z)]|_{z=iα}, which is not an integer, thus M = 10. Finally compute S = P + ⌊10A⌋ + ⌊B⌋ + M.",
+    "theorems_used": [
+      "Residue theorem for higher-order poles",
+      "General Leibniz rule for derivatives of products",
+      "Newton's identities (power sums to elementary symmetric sums)",
+      "Jordan's lemma/contour closure for e^{ix} in the upper half-plane",
+      "Nearest-prime selection"
+    ],
+    "id": "cross_cross_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_cross_WSJ-1_KHK-2_304_840_cross_cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936_cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224_477_290",
+    "parent_ids": [
+      "cross_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_cross_WSJ-1_KHK-2_304_840",
+      "cross_cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936_cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224_477"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Use Newton’s identities to obtain e1, e2, e3 from the given power sums, which yield Q(x) and also p4 = a^4 + b^4 + c^4. Exhaustively check T to get max(u^4+v^4+w^4) = 962 and hence N and its nearest prime P. For I, apply the residue theorem in the upper half-plane: I = 2πi/(7!) · d^7/dz^7[e^{iz}R(z)]|_{z=iα}. Numerically evaluate this derivative to get A and B. The mutation requires t = −(1/(7! e^{iα i})) d^7/dz^7[e^{iz}R(z)]|_{z=iα}, which is not an integer, thus M = 10. Finally compute S = P + ⌊10A⌋ + ⌊B⌋ + M."
+  },
+  {
+    "statement": "Seven natural numbers a, b, c, d, e, f, g satisfy the power sums p1 = a + b + c + d + e + f + g = 58, p2 = a^2 + b^2 + c^2 + d^2 + e^2 + f^2 + g^2 = 666, p3 = 8944, p4 = 129846, p5 = 1972408, p6 = 30870006, p7 = 493478344. A faulty mutation procedure appends a single extra element h to the multiset; the procedure failed and logged the fallback value h = 10. Let P12 denote the sum of 12th powers of the eight numbers, i.e., P12 = a^12 + b^12 + c^12 + d^12 + e^12 + f^12 + g^12 + h^12. Compute P12.",
+    "answer": "610072836692326",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Use Newton's identities to compute the elementary symmetric sums e1,...,e7 from the given p1,...,p7, form the characteristic polynomial with roots a,...,g, and then extend the Newton sums to obtain p12 = a^12 + ... + g^12. Because the failed mutation appends h = 10, the new 12th power sum is P12 = p12 + 10^12. Carrying out the computation yields p12 = 609072836692326, so P12 = 609072836692326 + 10^12 = 610072836692326.",
+    "theorems_used": [
+      "Newton's identities (Newton sums)",
+      "Relationship between power sums and elementary symmetric polynomials",
+      "Linear recurrence for power sums induced by the characteristic polynomial",
+      "Linearity of power sums under multiset union"
+    ],
+    "id": "cross_mut_hard_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_error_633_mut_hard_mut_hard_mut_hard_LHE-1_816_889_763_378",
+    "parent_ids": [
+      "mut_hard_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_error_633",
+      "mut_hard_mut_hard_mut_hard_LHE-1_816_889_763"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Use Newton's identities to compute the elementary symmetric sums e1,...,e7 from the given p1,...,p7, form the characteristic polynomial with roots a,...,g, and then extend the Newton sums to obtain p12 = a^12 + ... + g^12. Because the failed mutation appends h = 10, the new 12th power sum is P12 = p12 + 10^12. Carrying out the computation yields p12 = 609072836692326, so P12 = 609072836692326 + 10^12 = 610072836692326."
+  },
+  {
+    "statement": "NEW PROBLEM (Harder asymptotic integral with oscillation and tilt): Let α = 2, γ = 7, and β = 4. For each positive integer n, define I_n = ∫_0^∞ (1 + (α x)/n)^(-(γ n)/α) · e^(-β x) · e^{(p x)/n} · cos(x/n) dx. (a) Choose the real number p so that lim_{n→∞} n · (I_n − 1/11) = 1/121. (b) With that choice of p, evaluate the finite limit L = lim_{n→∞} n^2 · (I_n − 1/11 − (1/121)/n), and then compute the integer 11^5 · L.",
+    "answer": "p = -3/11, 11^5 · L = -266",
+    "solution": "Expand the factors for large n. Using ln(1+2x/n) = 2x/n − 2x^2/n^2 + (8/3)x^3/n^3 − 4x^4/n^4 + ..., we get (1+2x/n)^(-(7n)/2) = exp(−7x + 7x^2/n − (28/3)x^3/n^2 + ...). Also e^{(p x)/n} = 1 + (p x)/n + (p^2 x^2)/(2n^2) + ..., and cos(x/n) = 1 − x^2/(2n^2) + .... Multiplying, the integrand becomes e^{-11x}[1 + (p x + 7x^2)/n + (−(28/3)x^3 + (p x + 7x^2)^2/2 − x^2/2)/n^2 + ...]. Therefore I_n = 1/11 + J1/n + J2/n^2 + ..., where M_k = ∫_0^∞ x^k e^{-11x} dx = k!/11^{k+1}, J1 = p M1 + 7 M2, and J2 = (p^2/2 − 1/2)M2 + (7p − 28/3)M3 + (49/2)M4. Enforcing lim n(I_n − 1/11) = 1/121 gives J1 = 1/121, so p/121 + 14/1331 = 1/121, yielding p = −3/11. With this p, J2 = −266/11^5, hence L = J2 and 11^5·L = −266.",
+    "id": "mut_hard_cross_WSJ-1_KHK-2_304_735",
+    "parent_ids": [
+      "cross_WSJ-1_KHK-2_304"
+    ],
+    "type": "mutation_hard",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Hard"
+  },
+  {
+    "statement": "Let a, b, c, d be positive integers such that a + b + c + d = 35, a^2 + b^2 + c^2 + d^2 = 439, a^3 + b^3 + c^3 + d^3 = 6377, a^4 + b^4 + c^4 + d^4 = 98803. Define the monic quartic F(x) = (x − a)(x − b)(x − c)(x − d). Let U be the set of integer quadruples (u, v, w, t) with 0 ≤ u, v, w, t ≤ 8 satisfying all of the following: u + v + w + t is even; F(u) + F(v) + F(w) + F(t) is divisible by 12; gcd(u, v, w, t) = 1. Compute S = ∑ over (u, v, w, t) in U of (u^2 + v^2 + w^2 + t^2).",
+    "answer": "56040",
+    "solution": "Use Newton's identities to recover the elementary symmetric sums from the given power sums p1=35, p2=439, p3=6377, p4=98803, yielding e1=35, e2=393, e3=1589, e4=1870. Hence F(x)=x^4−35x^3+393x^2−1589x+1870. Compute F(u) mod 12 for u=0..8: [10,4,0,4,10,0,4,4,6]. Enumerate all quadruples (u,v,w,t) in [0,8]^4 with even sum, F(u)+F(v)+F(w)+F(t) ≡ 0 (mod 12), and gcd(u,v,w,t)=1, and sum u^2+v^2+w^2+t^2 over these. The total is S=56040.",
+    "id": "mut_hard_cross_cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936_cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224_477_585",
+    "parent_ids": [
+      "cross_cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936_cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224_477"
+    ],
+    "type": "mutation_hard",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Hard"
+  }
+]

@@ -1,0 +1,85 @@
+[
+  {
+    "no": 4,
+    "ID": "LHE-13",
+    "Question": "Let $n=24$. We consider the family $\\mathcal{F}$ of all linear subspaces $C \\subseteq \\{0,1\\}^{24}$ that satisfy the following three conditions:\n\\begin{enumerate}\n    \\item The dimension of $C$ is 12.\n    \\item The Hamming weight of every vector in $C$ is a multiple of 4.\n    \\item The vector $\\mathbf{1} = (1, 1, \\dots, 1)$ is contained in $C$.\n\\end{enumerate}\n\nFor any $C \\in \\mathcal{F}$, let $A_k(C)$ denote the number of vectors in $C$ having Hamming weight $k$. It is a known theoretical result that the weight distribution sequence $(A_0(C), A_1(C), \\dots, A_{24}(C))$ for any $C \\in \\mathcal{F}$ can be uniquely expressed as a linear combination of the weight distributions of two fixed \"basis\" codes, $C_1$ and $C_2$, which are also in $\\mathcal{F}$.\n\nThe basis codes are defined as follows:\n\\begin{itemize}\n    \\item \\textbf{Code $C_1$}: The weight enumerator polynomial $W_{C_1}(x, y) = \\sum_{v \\in C_1} x^{24-\\text{wt}(v)} y^{\\text{wt}(v)}$ is given by:\n    \\[\n    W_{C_1}(x, y) = \\left( x^8 + 14x^4y^4 + y^8 \\right)^3\n    \\]\n    \\item \\textbf{Code $C_2$}: This code has no vectors of weight 4 (i.e., $A_4(C_2) = 0$) and has exactly 759 vectors of weight 8 (i.e., $A_8(C_2) = 759$).\n\\end{itemize}\n\nLet $C^*$ be a specific code in $\\mathcal{F}$ that contains exactly 6 vectors of weight 4.\n\nCalculate the number of vectors in $C^*$ that have weight 12.",
+    "Answer": "2612",
+    "Solution": "}\n\n\\bigskip\n\n\n\\subsection*{1. Linear Combination Setup}\nThe problem states that the weight distribution of any code $C \\in \\mathcal{F}$ is a linear combination of the distributions of $C_1$ and $C_2$. Thus, for the specific code $C^*$, there exist constants $\\alpha$ and $\\beta$ such that for all $k$:\n\\[\nA_k(C^*) = \\alpha A_k(C_1) + \\beta A_k(C_2)\n\\]\nWe need to determine $\\alpha$ and $\\beta$ using the known values ($A_0$ and $A_4$) and then compute $A_{12}(C^*)$.\n\n\\subsection*{2. Analysis of Basis Code $C_1$}\nThe weight enumerator is $W_{C_1}(x, y) = (x^8 + 14x^4y^4 + y^8)^3$. We extract the coefficients:\n\\begin{itemize}\n    \\item \\textbf{$A_0(C_1)$}: This is the coefficient of $x^{24}$.\n    \\[ W_{C_1}(1, 0) = (1 + 0 + 0)^3 = 1 \\]\n    \\item \\textbf{$A_4(C_1)$}: This is the coefficient of $x^{20}y^4$. Expanding the cubic term $(P)^3 \\approx 3(x^8)^2(14x^4y^4)$:\n    \\[ A_4(C_1) = 3 \\times 1 \\times 14 = 42 \\]\n    \\item \\textbf{$A_{12}(C_1)$}: This is the coefficient of $x^{12}y^{12}$. The terms summing to power 12 in $y$ from $(x^8 + 14x^4y^4 + y^8)^3$ are:\n    \\begin{enumerate}\n        \\item Three terms of $y^4$: $(14x^4y^4)^3 \\implies 14^3 = 2744$.\n        \\item One $y^8$, one $y^4$, one $y^0$: Permutations of $(y^8)(14x^4y^4)(x^8)$. There are $3! = 6$ permutations. Coefficient: $6 \\times (1 \\cdot 14 \\cdot 1) = 84$.\n    \\end{enumerate}\n    \\[ A_{12}(C_1) = 2744 + 84 = 2828 \\]\n\\end{itemize}\n\n\\subsection*{3. Analysis of Basis Code $C_2$}\nWe are given $A_4(C_2) = 0$ and $A_8(C_2) = 759$.\n\\begin{itemize}\n    \\item \\textbf{$A_0(C_2)$}: Since it is a linear subspace, $A_0(C_2) = 1$.\n    \\item \\textbf{Symmetry}: Since $\\mathbf{1} \\in C$, the mapping $v \\mapsto v + \\mathbf{1}$ is a bijection implies $A_k = A_{24-k}$.\n    \\[ A_{16} = A_8 = 759, \\quad A_{20} = A_4 = 0, \\quad A_{24} = A_0 = 1 \\]\n    \\item \\textbf{Total Count ($A_{12}$)}: The dimension is 12, so $|C_2| = 2^{12} = 4096$.\n    \\[ \\sum A_k = 2 A_0 + 2 A_4 + 2 A_8 + A_{12} = 4096 \\]\n    \\[ 2(1) + 2(0) + 2(759) + A_{12}(C_2) = 4096 \\]\n    \\[ 2 + 1518 + A_{12}(C_2) = 4096 \\implies A_{12}(C_2) = 4096 - 1520 = 2576 \\]\n\\end{itemize}\n\n\\subsection*{4. Determining $\\alpha$ and $\\beta$}\nFor $C^*$, we know $A_0(C^*) = 1$ and $A_4(C^*) = 6$.\n\\begin{align*}\n    A_0(C^*) &= \\alpha(1) + \\beta(1) \\implies \\alpha + \\beta = 1 \\\\\n    A_4(C^*) &= \\alpha(42) + \\beta(0) \\implies 42\\alpha = 6 \\implies \\alpha = \\frac{1}{7}\n\\end{align*}\nSince $\\alpha + \\beta = 1$, we have $\\beta = 1 - \\frac{1}{7} = \\frac{6}{7}$.\n\n\\subsection*{5. Final Calculation}\nWe compute $A_{12}(C^*)$:\n\\[\nA_{12}(C^*) = \\frac{1}{7} A_{12}(C_1) + \\frac{6}{7} A_{12}(C_2)\n\\]\n\\[\nA_{12}(C^*) = \\frac{1}{7}(2828) + \\frac{6}{7}(2576)\n\\]\nCalculating each term:\n\\[\n\\frac{2828}{7} = 404, \\quad \\frac{2576}{7} = 368\n\\]\n\\[\nA_{12}(C^*) = 404 + 6(368) = 404 + 2208 = 2612\n\\]\n\n\\textbf{Answer.} $$\\boxed{2{,}612}$$",
+    "Difficulty": "Medium",
+    "id": "LHE-13",
+    "statement": "Let $n=24$. We consider the family $\\mathcal{F}$ of all linear subspaces $C \\subseteq \\{0,1\\}^{24}$ that satisfy the following three conditions:\n\\begin{enumerate}\n    \\item The dimension of $C$ is 12.\n    \\item The Hamming weight of every vector in $C$ is a multiple of 4.\n    \\item The vector $\\mathbf{1} = (1, 1, \\dots, 1)$ is contained in $C$.\n\\end{enumerate}\n\nFor any $C \\in \\mathcal{F}$, let $A_k(C)$ denote the number of vectors in $C$ having Hamming weight $k$. It is a known theoretical result that the weight distribution sequence $(A_0(C), A_1(C), \\dots, A_{24}(C))$ for any $C \\in \\mathcal{F}$ can be uniquely expressed as a linear combination of the weight distributions of two fixed \"basis\" codes, $C_1$ and $C_2$, which are also in $\\mathcal{F}$.\n\nThe basis codes are defined as follows:\n\\begin{itemize}\n    \\item \\textbf{Code $C_1$}: The weight enumerator polynomial $W_{C_1}(x, y) = \\sum_{v \\in C_1} x^{24-\\text{wt}(v)} y^{\\text{wt}(v)}$ is given by:\n    \\[\n    W_{C_1}(x, y) = \\left( x^8 + 14x^4y^4 + y^8 \\right)^3\n    \\]\n    \\item \\textbf{Code $C_2$}: This code has no vectors of weight 4 (i.e., $A_4(C_2) = 0$) and has exactly 759 vectors of weight 8 (i.e., $A_8(C_2) = 759$).\n\\end{itemize}\n\nLet $C^*$ be a specific code in $\\mathcal{F}$ that contains exactly 6 vectors of weight 4.\n\nCalculate the number of vectors in $C^*$ that have weight 12.",
+    "answer": "2612",
+    "solution": "}\n\n\\bigskip\n\n\n\\subsection*{1. Linear Combination Setup}\nThe problem states that the weight distribution of any code $C \\in \\mathcal{F}$ is a linear combination of the distributions of $C_1$ and $C_2$. Thus, for the specific code $C^*$, there exist constants $\\alpha$ and $\\beta$ such that for all $k$:\n\\[\nA_k(C^*) = \\alpha A_k(C_1) + \\beta A_k(C_2)\n\\]\nWe need to determine $\\alpha$ and $\\beta$ using the known values ($A_0$ and $A_4$) and then compute $A_{12}(C^*)$.\n\n\\subsection*{2. Analysis of Basis Code $C_1$}\nThe weight enumerator is $W_{C_1}(x, y) = (x^8 + 14x^4y^4 + y^8)^3$. We extract the coefficients:\n\\begin{itemize}\n    \\item \\textbf{$A_0(C_1)$}: This is the coefficient of $x^{24}$.\n    \\[ W_{C_1}(1, 0) = (1 + 0 + 0)^3 = 1 \\]\n    \\item \\textbf{$A_4(C_1)$}: This is the coefficient of $x^{20}y^4$. Expanding the cubic term $(P)^3 \\approx 3(x^8)^2(14x^4y^4)$:\n    \\[ A_4(C_1) = 3 \\times 1 \\times 14 = 42 \\]\n    \\item \\textbf{$A_{12}(C_1)$}: This is the coefficient of $x^{12}y^{12}$. The terms summing to power 12 in $y$ from $(x^8 + 14x^4y^4 + y^8)^3$ are:\n    \\begin{enumerate}\n        \\item Three terms of $y^4$: $(14x^4y^4)^3 \\implies 14^3 = 2744$.\n        \\item One $y^8$, one $y^4$, one $y^0$: Permutations of $(y^8)(14x^4y^4)(x^8)$. There are $3! = 6$ permutations. Coefficient: $6 \\times (1 \\cdot 14 \\cdot 1) = 84$.\n    \\end{enumerate}\n    \\[ A_{12}(C_1) = 2744 + 84 = 2828 \\]\n\\end{itemize}\n\n\\subsection*{3. Analysis of Basis Code $C_2$}\nWe are given $A_4(C_2) = 0$ and $A_8(C_2) = 759$.\n\\begin{itemize}\n    \\item \\textbf{$A_0(C_2)$}: Since it is a linear subspace, $A_0(C_2) = 1$.\n    \\item \\textbf{Symmetry}: Since $\\mathbf{1} \\in C$, the mapping $v \\mapsto v + \\mathbf{1}$ is a bijection implies $A_k = A_{24-k}$.\n    \\[ A_{16} = A_8 = 759, \\quad A_{20} = A_4 = 0, \\quad A_{24} = A_0 = 1 \\]\n    \\item \\textbf{Total Count ($A_{12}$)}: The dimension is 12, so $|C_2| = 2^{12} = 4096$.\n    \\[ \\sum A_k = 2 A_0 + 2 A_4 + 2 A_8 + A_{12} = 4096 \\]\n    \\[ 2(1) + 2(0) + 2(759) + A_{12}(C_2) = 4096 \\]\n    \\[ 2 + 1518 + A_{12}(C_2) = 4096 \\implies A_{12}(C_2) = 4096 - 1520 = 2576 \\]\n\\end{itemize}\n\n\\subsection*{4. Determining $\\alpha$ and $\\beta$}\nFor $C^*$, we know $A_0(C^*) = 1$ and $A_4(C^*) = 6$.\n\\begin{align*}\n    A_0(C^*) &= \\alpha(1) + \\beta(1) \\implies \\alpha + \\beta = 1 \\\\\n    A_4(C^*) &= \\alpha(42) + \\beta(0) \\implies 42\\alpha = 6 \\implies \\alpha = \\frac{1}{7}\n\\end{align*}\nSince $\\alpha + \\beta = 1$, we have $\\beta = 1 - \\frac{1}{7} = \\frac{6}{7}$.\n\n\\subsection*{5. Final Calculation}\nWe compute $A_{12}(C^*)$:\n\\[\nA_{12}(C^*) = \\frac{1}{7} A_{12}(C_1) + \\frac{6}{7} A_{12}(C_2)\n\\]\n\\[\nA_{12}(C^*) = \\frac{1}{7}(2828) + \\frac{6}{7}(2576)\n\\]\nCalculating each term:\n\\[\n\\frac{2828}{7} = 404, \\quad \\frac{2576}{7} = 368\n\\]\n\\[\nA_{12}(C^*) = 404 + 6(368) = 404 + 2208 = 2612\n\\]\n\n\\textbf{Answer.} $$\\boxed{2{,}612}$$",
+    "difficulty": "Medium",
+    "code": ""
+  },
+  {
+    "statement": "Let H be the binary Hamming code H_7 of length 2^7 - 1, and let F be the set of degree-4 Boolean functions on F_2^n (for appropriate n) considered up to equivalence with respect to 2, such that the set of fast points of order 2 with 0 is exactly H. Let G be the 4x7 matrix over F_3 given by rows [1,0,0,0,1,2,2], [0,1,0,0,1,1,1], [0,0,1,0,2,1,2], [0,0,0,1,2,0,1], and let C be the ternary linear code generated by G. Let M be the set of all 4x7 generator matrices over F_3 whose row spaces are monomially equivalent to C. Determine the number of ordered pairs ([f], G') in F × M.",
+    "answer": "769909724627241936414201348096000",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Compute |F| using the characterization of degree-4 Boolean functions whose order-2 fast-point set equals H_7, and compute |M| via monomial equivalence counting for the code generated by G (using the automorphism group). The choices are independent, so the total number of ordered pairs is |F| * |M|.",
+    "theorems_used": [
+      "Orbit–Stabilizer Lemma for counting monomially equivalent generator matrices",
+      "Properties of Boolean derivatives and fast points",
+      "Structure and parameters of the binary Hamming code H_7",
+      "Product rule for independent combinatorial choices"
+    ],
+    "id": "cross_JMA-7_LHE-10_667",
+    "parent_ids": [
+      "JMA-7",
+      "LHE-10"
+    ],
+    "type": "crossover_easy",
+    "crossover_mode": "easy",
+    "code": "",
+    "solution": "Compute |F| using the characterization of degree-4 Boolean functions whose order-2 fast-point set equals H_7, and compute |M| via monomial equivalence counting for the code generated by G (using the automorphism group). The choices are independent, so the total number of ordered pairs is |F| * |M|."
+  },
+  {
+    "statement": "Let A be the 10×10 real symmetric matrix with 20 on the diagonal and 10 off the diagonal, and let N = det(A). Independently and uniformly color each of the 12 edges of a cube with one of three colors. Let P be the probability that no two edges sharing a vertex receive the same color (i.e., a proper edge-coloring). If P = q/p in lowest terms, compute S = N + p + q.",
+    "answer": "110000177155",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Observe A = 10I + 10J, so its eigenvalues are 110 (once) and 10 (nine times), giving N = 110·10^9 = 110000000000. The cube graph Q3 is 3-regular bipartite; it has exactly 4 one-factorizations, and each yields 3! labeled proper 3-edge-colorings, so there are 24 proper colorings. Hence P = 24/3^12 = 8/177147, so S = 110000000000 + 177147 + 8 = 110000177155.",
+    "theorems_used": [
+      "Eigenvalue/determinant formula for matrices of the form aI + bJ",
+      "Kőnig’s line coloring theorem (edge-chromatic number of bipartite graphs equals maximum degree)",
+      "1-factorization structure of the cube graph Q3 (yielding 24 labeled proper 3-edge-colorings)"
+    ],
+    "id": "cross_JHB-13_SSL-6_428",
+    "parent_ids": [
+      "JHB-13",
+      "SSL-6"
+    ],
+    "type": "crossover_easy",
+    "crossover_mode": "easy",
+    "code": "",
+    "solution": "Observe A = 10I + 10J, so its eigenvalues are 110 (once) and 10 (nine times), giving N = 110·10^9 = 110000000000. The cube graph Q3 is 3-regular bipartite; it has exactly 4 one-factorizations, and each yields 3! labeled proper 3-edge-colorings, so there are 24 proper colorings. Hence P = 24/3^12 = 8/177147, so S = 110000000000 + 177147 + 8 = 110000177155."
+  },
+  {
+    "statement": "Each of the 12 edges of a cube is independently colored red, green, or blue with equal probability. What is the probability that at every vertex, the three incident edges have three distinct colors? Give your answer as a reduced fraction.",
+    "answer": "8/177147",
+    "solution": "A valid coloring requires a proper 3-edge-coloring of the cube graph Q3, which partitions the 12 edges into three disjoint perfect matchings (a 1-factorization). Q3 has exactly 4 such 1-factorizations, and each admits 3! = 6 color assignments, giving 24 valid colorings. Out of 3^12 total colorings, the probability is 24/3^12 = 8/177147.",
+    "id": "mut_easy_JHB-13_225",
+    "parent_ids": [
+      "JHB-13"
+    ],
+    "type": "mutation_easy",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium"
+  },
+  {
+    "statement": "Each of the 12 edges of a cube is independently colored uniformly at random with one of three colors: red, green, or blue. What is the probability that at every vertex of the cube, the three incident edges are pairwise differently colored?",
+    "answer": "8/177147",
+    "solution": "The condition requires a proper 3-edge-coloring of the cube graph Q3, i.e., a partition of its 12 edges into three perfect matchings (a 1-factorization). Q3 has 4 such 1-factorizations, and each yields 3! = 6 colorings by permuting colors, for 24 valid colorings total. Out of 3^12 total colorings, the probability is 24/3^12 = 24/531441 = 8/177147.",
+    "id": "mut_easy_JHB-13_486",
+    "parent_ids": [
+      "JHB-13"
+    ],
+    "type": "mutation_easy",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium"
+  }
+]

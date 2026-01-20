@@ -1,0 +1,23 @@
+# Core LangChain dependencies
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+langchain-experimental>=0.3.0
+langgraph>=0.2.0
+
+# API clients
+openai>=1.0.0
+tiktoken>=0.5.0
+
+# Search tools
+arxiv>=2.0.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Data validation
+pydantic>=2.0.0
+
+# Utilities
+requests>=2.31.0
+

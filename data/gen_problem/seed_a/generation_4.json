@@ -1,0 +1,89 @@
+[
+  {
+    "statement": "The parameter \\\\(\\\\alpha = \\\\frac{205}{69}\\\\) arises in the asymptotic limit \\\\[\\\\lim_{n\\\\to\\\\infty} \\\\int_{[0,n]} \\\\left(1+\\\\frac{\\\\alpha}{n}x\\\\right)^{-\\\\frac{n}{\\\\alpha} \\\\cdot 69} e^{-\\\\frac{6}{7}x}\\\\,dx = \\\\frac{7}{1441}.\\\\] Evaluate the integral \\\\[I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\alpha i)^{8}}\\\\,dx,\\\\] where \\\\[P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840.\\\\] If the value of the integral is \\\\(I = a + bi\\\\), compute \\\\(\\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor\\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for poles of finite order"
+    ],
+    "id": "cross_WSJ-1_KHK-2_304",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9."
+  },
+  {
+    "statement": "Let a, b, c be natural numbers satisfying the power sums a + b + c = 151, a^2 + b^2 + c^2 = 10939, a^3 + b^3 + c^3 = 957871. Define Q(x) = (x - a)(x - b)(x - c). Let T be the set of positive integer triples (u, v, w) with 1 ≤ u, v, w ≤ 5 such that (u+1)/v, (v+1)/w, (w+1)/u are all integers. Let N = a^4 + b^4 + c^4 + max_{(u,v,w) in T}(u^4 + v^4 + w^4). Let P be the prime closest to N (if equidistant, choose the smaller prime). Evaluate I = ∫_{-∞}^{∞} [Q(x) e^{ix}] / (x - (205/69)i)^6 dx. If I = α + β i, compute V = ⌊10α⌋ + ⌊β⌋. Find P + V.",
+    "answer": "89912486",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Use Newton's identities to recover a, b, c from the given power sums, yielding (21, 33, 97) and hence a^4 + b^4 + c^4 = 89909683. Enumerate cyclically divisible triples in [1,5]^3 to find the maximizer (3,4,5) with sum of fourth powers 962, so N = 89910645. The nearest prime to N is 89910647. For the integral, apply the residue theorem: with a pole of order 6 at z0 = i·205/69, I = 2πi/(5!) · [(d^5/dx^5)(Q(x)e^{ix})] evaluated at z0. Numerically, I ≈ 180.7461994947 + 32.3255630845 i, so V = ⌊10α⌋ + ⌊β⌋ = 1839, giving P + V = 89912486.",
+    "theorems_used": [
+      "Newton's identities",
+      "Vieta's formulas",
+      "Residue theorem for higher-order poles",
+      "Nearest prime selection (tie -> smaller prime)"
+    ],
+    "id": "cross_cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936_cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224_477",
+    "parent_ids": [
+      "cross_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_cross_cross_WSJ-1_KHK-2_890_LHE-1_931_936",
+      "cross_mut_easy_mut_easy_AC-3_729_522_cross_cross_LHE-1_JHB-5_943_cross_WSJ-1_KHK-2_890_278_224"
+    ],
+    "type": "crossover_easy",
+    "code": "",
+    "solution": "Use Newton's identities to recover a, b, c from the given power sums, yielding (21, 33, 97) and hence a^4 + b^4 + c^4 = 89909683. Enumerate cyclically divisible triples in [1,5]^3 to find the maximizer (3,4,5) with sum of fourth powers 962, so N = 89910645. The nearest prime to N is 89910647. For the integral, apply the residue theorem: with a pole of order 6 at z0 = i·205/69, I = 2πi/(5!) · [(d^5/dx^5)(Q(x)e^{ix})] evaluated at z0. Numerically, I ≈ 180.7461994947 + 32.3255630845 i, so V = ⌊10α⌋ + ⌊β⌋ = 1839, giving P + V = 89912486."
+  },
+  {
+    "statement": "Let alpha be the unique positive parameter such that lim_{n->infty} ∫_{0}^{n} (1 + (alpha/n)x)^{-(n/alpha)·69} e^{-(6/7)x} dx = 7/1441; it is known that alpha = 205/69. Consider the integral I = ∫_{-∞}^{∞} [P(x) e^{ix}] / (x - i alpha)^8 dx with P(x) = x^7 - 14i x^6 + (85 - 60i)x^5 - (240 + 210i)x^4 + (420 - 840i)x^3 - (560 + 1680i)x^2 + (1344 - 2688i)x + 3840. Write I = a + bi. Now attempt a ‘mutation’ of the numerator by P_t(x) = P(x) + t(x - i alpha)^7, with integer t, aiming to force the 7th derivative of e^{iz}P_t(z) at z = i alpha to vanish (so that the residue contribution from the pole of order 8 at z = i alpha cancels). If such an integer t exists, define M = |t|; otherwise the mutation is deemed to have failed and M = 10. Compute S = floor(10a) + floor(b) + M.",
+    "answer": "19",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane (since e^{ix} decays there) and apply the residue theorem: I = 2πi/(7!) times the 7th derivative of e^{iz}P(z) at z = i alpha. Evaluating yields floor(10 Re(I)) + floor(Im(I)) = 9. The required integer t to kill the 7th derivative would be t = -[g^{(7)}(i alpha)] / [7! e^{-alpha}], which is not an integer, so the mutation fails and M = 10. Hence S = 9 + 10 = 19.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Jordan's Lemma (for Fourier-type integrals)",
+      "Generalized Leibniz rule for derivatives",
+      "Properties of floor function"
+    ],
+    "id": "cross_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_cross_WSJ-1_KHK-2_304_840",
+    "parent_ids": [
+      "mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553",
+      "cross_WSJ-1_KHK-2_304"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane (since e^{ix} decays there) and apply the residue theorem: I = 2πi/(7!) times the 7th derivative of e^{iz}P(z) at z = i alpha. Evaluating yields floor(10 Re(I)) + floor(Im(I)) = 9. The required integer t to kill the 7th derivative would be t = -[g^{(7)}(i alpha)] / [7! e^{-alpha}], which is not an integer, so the mutation fails and M = 10. Hence S = 9 + 10 = 19."
+  },
+  {
+    "id": "mut_hard_mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553_error_633",
+    "statement": "Mutation failed",
+    "answer": "10",
+    "solution": "N/A",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium",
+    "parent_ids": [
+      "mut_hard_mut_easy_mut_easy_AC-3_729_522_error_553"
+    ],
+    "type": "mutation_hard"
+  },
+  {
+    "statement": "NEW (ID: mut_harder_power_sums_7vars_12th): Find a^12 + b^12 + c^12 + d^12 + e^12 + f^12 + g^12 for natural numbers a, b, c, d, e, f, g satisfying:\\na + b + c + d + e + f + g = 58\\na^2 + b^2 + c^2 + d^2 + e^2 + f^2 + g^2 = 666\\na^3 + b^3 + c^3 + d^3 + e^3 + f^3 + g^3 = 8944\\na^4 + b^4 + c^4 + d^4 + e^4 + f^4 + g^4 = 129846\\na^5 + b^5 + c^5 + d^5 + e^5 + f^5 + g^5 = 1972408\\na^6 + b^6 + c^6 + d^6 + e^6 + f^6 + g^6 = 30870006\\na^7 + b^7 + c^7 + d^7 + e^7 + f^7 + g^7 = 493478344",
+    "answer": "609072836692326",
+    "solution": "Let p_k = a^k + b^k + c^k + d^k + e^k + f^k + g^k for k ≥ 1. With seven variables, use Newton's identities to first compute the elementary symmetric sums e_1,...,e_7 from the given p_1,...,p_7 via p_m − e_1 p_{m−1} + e_2 p_{m−2} − ... + (−1)^{m−1} e_{m−1} p_1 + (−1)^m m e_m = 0 for m = 1,...,7. For m > 7, apply the linear recurrence p_m − e_1 p_{m−1} + e_2 p_{m−2} − ... − e_7 p_{m−7} = 0 to compute p_8,...,p_{12}. Carrying this out yields p_{12} = 609072836692326.",
+    "id": "mut_hard_mut_hard_mut_hard_LHE-1_816_889_763",
+    "parent_ids": [
+      "mut_hard_mut_hard_LHE-1_816_889"
+    ],
+    "type": "mutation_hard",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Hard"
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "no": 4,
+    "ID": "LHE-1",
+    "Question": "\\[\n\\begin{aligned}\n&\\text{find } a^4+b^4+c^4 \\text{ for natural numbers } a,b,c \\text{ satisfying the following equations.} \\\\\n&\\begin{cases}\na+b+c = 151 \\\\\na^{2}+b^{2}+c^{2} = 10939 \\\\\na^{3}+b^{3}+c^{3} = 957871\n\\end{cases}\n\\end{aligned}\n\\]",
+    "Answer": "89909683",
+    "Solution": "}\n\n\\bigskip\n\nWe are given\n\\[\n\\begin{cases}\na+b+c = 151,\\\\[2mm]\na^{2}+b^{2}+c^{2} = 10939,\\\\[2mm]\na^{3}+b^{3}+c^{3} = 957871.\n\\end{cases}\n\\]\nSet the elementary symmetric sums\n\\[\ns_1 = a+b+c,\\qquad\ns_2 = ab+ac+bc,\\qquad\ns_3 = abc,\n\\]\nand the power sums\n\\[\np_k = a^k + b^k + c^k\\quad (k=1,2,3).\n\\]\nThen the system becomes\n\\[\np_1 = 151,\\quad p_2 = 10939,\\quad p_3 = 957871.\n\\]\n\n\\medskip\n\n\\textbf{1. Using Newton's identities to find $s_1,s_2,s_3$.}\n\nFor three variables, Newton's identities give\n\\begin{align*}\np_1 &= s_1,\\\\\np_2 &= s_1 p_1 - 2s_2,\\\\\np_3 &= s_1 p_2 - s_2 p_1 + 3s_3.\n\\end{align*}\n\nFrom $p_1 = s_1$ we immediately obtain\n\\[\ns_1 = 151.\n\\]\n\nNext, from\n\\[\np_2 = s_1 p_1 - 2s_2\n\\]\nwe have\n\\[\n10939 = 151^2 - 2s_2.\n\\]\nSince $151^2 = 22801$, this gives\n\\[\n2s_2 = 22801 - 10939 = 11862,\n\\qquad\ns_2 = 5931.\n\\]\n\nThen\n\\[\np_3 = s_1 p_2 - s_2 p_1 + 3s_3\n\\]\nyields\n\\[\n957871 = 151\\cdot 10939 - 5931\\cdot 151 + 3s_3.\n\\]\nCompute\n\\[\n151\\cdot 10939 - 5931\\cdot 151 = 756208,\n\\]\nso\n\\[\n957871 = 756208 + 3s_3\n\\quad\\Longrightarrow\\quad\n3s_3 = 957871 - 756208 = 201663,\n\\]\nhence\n\\[\ns_3 = 67221.\n\\]\n\nIn summary,\n\\[\ns_1 = 151,\\qquad\ns_2 = 5931,\\qquad\ns_3 = 67221.\n\\]\n\n\\medskip\n\n\\textbf{2. Constructing the cubic whose roots are $a,b,c$.}\n\nBy Vieta's formulas, the monic polynomial having $a,b,c$ as its three roots is\n\\[\n(x-a)(x-b)(x-c)\n= x^3 - s_1 x^2 + s_2 x - s_3.\n\\]\nSubstituting the values of $s_1,s_2,s_3$ gives the cubic equation\n\\[\nx^3 - 151x^2 + 5931x - 67221 = 0.\n\\]\nSolving this cubic will yield all possible values of $a,b,c$ (in some order).\n\n\\medskip\n\n\\textbf{3. Solving the cubic: factorization into linear and quadratic factors.}\n\nConsider\n\\[\nf(x) = x^3 - 151x^2 + 5931x - 67221.\n\\]\nBy the rational root theorem, any integer root must divide the constant term\n$67221$. Moreover,\n\\[\na+b+c = 151 \\quad\\Rightarrow\\quad\n\\text{the roots are positive and of size around } \\frac{151}{3} \\approx 50,\n\\]\nso it is natural to test integer candidates in a moderate range.\n\nBy direct substitution one checks that\n\\[\nf(21) = 0,\n\\]\nhence $x = 21$ is a root. Therefore $(x-21)$ is a factor of $f(x)$, and\npolynomial division gives\n\\[\nf(x) = (x-21)\\bigl(x^2 - 130x + 3201\\bigr).\n\\]\n\nWe then solve the quadratic equation\n\\[\nx^2 - 130x + 3201 = 0.\n\\]\nIts discriminant is\n\\[\n\\Delta = 130^2 - 4\\cdot 3201 = 16900 - 12804 = 4096 = 64^2,\n\\]\nso by the quadratic formula\n\\[\nx = \\frac{130 \\pm 64}{2}\n= \\frac{130+64}{2},\\,\\frac{130-64}{2}\n= 97,\\ 33.\n\\]\n\nThus the full factorization is\n\\[\nx^3 - 151x^2 + 5931x - 67221\n= (x-21)(x-33)(x-97),\n\\]\nand the three roots are\n\\[\n21,\\quad 33,\\quad 97.\n\\]\n\n\\medskip\n\n\\textbf{4. Conclusion.}\n\nTherefore the triple $(a,b,c)$ is a permutation of\n$\\{21,\\ 33,\\ 97\\}$ and $a^4+b^4+c^4=89{,}909{,}683$.\n\n\\bigskip\n\n{\\bf{ Answer.}}\n$$\\boxed{89{,}909{,}683}$$",
+    "Difficulty": "Easy",
+    "id": "LHE-1",
+    "statement": "\\[\n\\begin{aligned}\n&\\text{find } a^4+b^4+c^4 \\text{ for natural numbers } a,b,c \\text{ satisfying the following equations.} \\\\\n&\\begin{cases}\na+b+c = 151 \\\\\na^{2}+b^{2}+c^{2} = 10939 \\\\\na^{3}+b^{3}+c^{3} = 957871\n\\end{cases}\n\\end{aligned}\n\\]",
+    "answer": "89909683",
+    "solution": "}\n\n\\bigskip\n\nWe are given\n\\[\n\\begin{cases}\na+b+c = 151,\\\\[2mm]\na^{2}+b^{2}+c^{2} = 10939,\\\\[2mm]\na^{3}+b^{3}+c^{3} = 957871.\n\\end{cases}\n\\]\nSet the elementary symmetric sums\n\\[\ns_1 = a+b+c,\\qquad\ns_2 = ab+ac+bc,\\qquad\ns_3 = abc,\n\\]\nand the power sums\n\\[\np_k = a^k + b^k + c^k\\quad (k=1,2,3).\n\\]\nThen the system becomes\n\\[\np_1 = 151,\\quad p_2 = 10939,\\quad p_3 = 957871.\n\\]\n\n\\medskip\n\n\\textbf{1. Using Newton's identities to find $s_1,s_2,s_3$.}\n\nFor three variables, Newton's identities give\n\\begin{align*}\np_1 &= s_1,\\\\\np_2 &= s_1 p_1 - 2s_2,\\\\\np_3 &= s_1 p_2 - s_2 p_1 + 3s_3.\n\\end{align*}\n\nFrom $p_1 = s_1$ we immediately obtain\n\\[\ns_1 = 151.\n\\]\n\nNext, from\n\\[\np_2 = s_1 p_1 - 2s_2\n\\]\nwe have\n\\[\n10939 = 151^2 - 2s_2.\n\\]\nSince $151^2 = 22801$, this gives\n\\[\n2s_2 = 22801 - 10939 = 11862,\n\\qquad\ns_2 = 5931.\n\\]\n\nThen\n\\[\np_3 = s_1 p_2 - s_2 p_1 + 3s_3\n\\]\nyields\n\\[\n957871 = 151\\cdot 10939 - 5931\\cdot 151 + 3s_3.\n\\]\nCompute\n\\[\n151\\cdot 10939 - 5931\\cdot 151 = 756208,\n\\]\nso\n\\[\n957871 = 756208 + 3s_3\n\\quad\\Longrightarrow\\quad\n3s_3 = 957871 - 756208 = 201663,\n\\]\nhence\n\\[\ns_3 = 67221.\n\\]\n\nIn summary,\n\\[\ns_1 = 151,\\qquad\ns_2 = 5931,\\qquad\ns_3 = 67221.\n\\]\n\n\\medskip\n\n\\textbf{2. Constructing the cubic whose roots are $a,b,c$.}\n\nBy Vieta's formulas, the monic polynomial having $a,b,c$ as its three roots is\n\\[\n(x-a)(x-b)(x-c)\n= x^3 - s_1 x^2 + s_2 x - s_3.\n\\]\nSubstituting the values of $s_1,s_2,s_3$ gives the cubic equation\n\\[\nx^3 - 151x^2 + 5931x - 67221 = 0.\n\\]\nSolving this cubic will yield all possible values of $a,b,c$ (in some order).\n\n\\medskip\n\n\\textbf{3. Solving the cubic: factorization into linear and quadratic factors.}\n\nConsider\n\\[\nf(x) = x^3 - 151x^2 + 5931x - 67221.\n\\]\nBy the rational root theorem, any integer root must divide the constant term\n$67221$. Moreover,\n\\[\na+b+c = 151 \\quad\\Rightarrow\\quad\n\\text{the roots are positive and of size around } \\frac{151}{3} \\approx 50,\n\\]\nso it is natural to test integer candidates in a moderate range.\n\nBy direct substitution one checks that\n\\[\nf(21) = 0,\n\\]\nhence $x = 21$ is a root. Therefore $(x-21)$ is a factor of $f(x)$, and\npolynomial division gives\n\\[\nf(x) = (x-21)\\bigl(x^2 - 130x + 3201\\bigr).\n\\]\n\nWe then solve the quadratic equation\n\\[\nx^2 - 130x + 3201 = 0.\n\\]\nIts discriminant is\n\\[\n\\Delta = 130^2 - 4\\cdot 3201 = 16900 - 12804 = 4096 = 64^2,\n\\]\nso by the quadratic formula\n\\[\nx = \\frac{130 \\pm 64}{2}\n= \\frac{130+64}{2},\\,\\frac{130-64}{2}\n= 97,\\ 33.\n\\]\n\nThus the full factorization is\n\\[\nx^3 - 151x^2 + 5931x - 67221\n= (x-21)(x-33)(x-97),\n\\]\nand the three roots are\n\\[\n21,\\quad 33,\\quad 97.\n\\]\n\n\\medskip\n\n\\textbf{4. Conclusion.}\n\nTherefore the triple $(a,b,c)$ is a permutation of\n$\\{21,\\ 33,\\ 97\\}$ and $a^4+b^4+c^4=89{,}909{,}683$.\n\n\\bigskip\n\n{\\bf{ Answer.}}\n$$\\boxed{89{,}909{,}683}$$",
+    "difficulty": "Easy",
+    "code": ""
+  },
+  {
+    "statement": "Find the prime number closest to the integer $N = a^4 + b^4 + c^4$, where $a$, $b$, $c$ are natural numbers satisfying\\n\\\\[\\\\begin{cases} a + b + c = 151 \\\\\\\\ a^{2} + b^{2} + c^{2} = 10939 \\\\\\\\ a^{3} + b^{3} + c^{3} = 957871 \\\\end{cases}\\\\]",
+    "answer": "89909683",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Use Newton's identities on the power sums to determine the elementary symmetric sums: $e_1 = 151$, $e_2 = 5931$, $e_3 = 67221$, yielding the cubic $x^3 - 151x^2 + 5931x - 67221 = 0$ with roots $a=21$, $b=33$, $c=97$. Compute $N = 21^4 + 33^4 + 97^4 = 89909683$, which is prime, so it is the closest prime to itself.",
+    "theorems_used": [
+      "Newton's identities",
+      "Primality testing"
+    ],
+    "id": "cross_LHE-1_JHB-5_943",
+    "parent_ids": [
+      "LHE-1",
+      "JHB-5"
+    ],
+    "type": "crossover_easy",
+    "code": "",
+    "solution": "Use Newton's identities on the power sums to determine the elementary symmetric sums: $e_1 = 151$, $e_2 = 5931$, $e_3 = 67221$, yielding the cubic $x^3 - 151x^2 + 5931x - 67221 = 0$ with roots $a=21$, $b=33$, $c=97$. Compute $N = 21^4 + 33^4 + 97^4 = 89909683$, which is prime, so it is the closest prime to itself."
+  },
+  {
+    "statement": "Evaluate the integral\\n\\\\[ I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\frac{205}{69}i)^{8}}\\\\,dx, \\\\]\\nwhere\\n\\\\[ P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840. \\\\]\\n\\nIf the value of the integral is \\\\( I = a + bi \\\\), where \\\\( i \\\\) is the imaginary unit, compute \\\\( \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor \\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 7.5,
+    "solution_sketch": "Close the contour in the upper half-plane using the residue theorem, as \\\\( e^{iz} \\\\) decays there for \\\\( \\\\Im(z) > 0 \\\\). The integral equals \\\\( 2\\\\pi i \\\\) times the residue at the pole of order 8, given by \\\\( \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] \\\\big|_{z = \\\\frac{205}{69}i} \\\\). Compute this derivative (symbolically or numerically) to find \\\\( a \\\\) and \\\\( b \\\\), then evaluate \\\\( \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor \\\\).",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for higher-order poles"
+    ],
+    "id": "cross_WSJ-1_KHK-2_890",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_easy",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane using the residue theorem, as \\\\( e^{iz} \\\\) decays there for \\\\( \\\\Im(z) > 0 \\\\). The integral equals \\\\( 2\\\\pi i \\\\) times the residue at the pole of order 8, given by \\\\( \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] \\\\big|_{z = \\\\frac{205}{69}i} \\\\). Compute this derivative (symbolically or numerically) to find \\\\( a \\\\) and \\\\( b \\\\), then evaluate \\\\( \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor \\\\)."
+  },
+  {
+    "statement": "**New Problem (ID: AC-3-easy):**  \\nFor positive integers $a,b,c$ we say that the triple $(a,b,c)$ is *cyclically divisible* if  \\n\\\\[  \\n\\\\frac{a+1}{b}, \\\\quad \\\\frac{b+1}{c}, \\\\quad \\\\frac{c+1}{a}  \\n\\\\]  \\nare all integers.  \\n\\nLet $\\\\mathcal{T}$ be the set of all cyclically divisible ordered triples $(a,b,c)$ of positive integers. What is $|\\\\mathcal{T}|$?  ",
+    "answer": "10",
+    "solution": "The triples are (1,1,1), (1,1,2), (1,2,1), (1,2,3), (2,1,1), (2,3,1), (3,1,2), (3,4,5), (4,5,3), (5,3,4).",
+    "id": "mut_easy_AC-3_729",
+    "parent_ids": [
+      "AC-3"
+    ],
+    "type": "mutation_easy",
+    "code": "",
+    "answer_type": "integer",
+    "difficulty": "Medium"
+  },
+  {
+    "statement": "The parameter \\\\(\\\\alpha = \\\\frac{205}{69}\\\\) arises in the asymptotic limit \\\\[\\\\lim_{n\\\\to\\\\infty} \\\\int_{[0,n]} \\\\left(1+\\\\frac{\\\\alpha}{n}x\\\\right)^{-\\\\frac{n}{\\\\alpha} \\\\cdot 69} e^{-\\\\frac{6}{7}x}\\\\,dx = \\\\frac{7}{1441}.\\\\] Evaluate the integral \\\\[I = \\\\int_{-\\\\infty}^{\\\\infty} \\\\frac{P(x)\\\\, e^{ix}}{(x - \\\\alpha i)^{8}}\\\\,dx,\\\\] where \\\\[P(x) = x^{7} - 14ix^{6} + (85 - 60i)x^{5} - (240 + 210i)x^{4} + (420 - 840i)x^{3} - (560 + 1680i)x^{2} + (1344 - 2688i)x + 3840.\\\\] If the value of the integral is \\\\(I = a + bi\\\\), compute \\\\(\\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor\\\\).",
+    "answer": "9",
+    "answer_type": "integer",
+    "difficulty": 9.0,
+    "solution_sketch": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9.",
+    "theorems_used": [
+      "Residue Theorem",
+      "Residue formula for poles of finite order"
+    ],
+    "id": "cross_WSJ-1_KHK-2_304",
+    "parent_ids": [
+      "WSJ-1",
+      "KHK-2"
+    ],
+    "type": "crossover_hard",
+    "code": "",
+    "solution": "Close the contour in the upper half-plane as |e^{iz}| decays for Im(z) > 0. The integral equals 2πi times the residue at the pole of order 8 at z = αi, given by \\\\frac{1}{7!} \\\\frac{d^7}{dz^7} [P(z) e^{iz}] |_{z=αi}. Numerical evaluation yields a ≈ 0.7208 and b ≈ 2.248, so \\\\lfloor 10a \\\\rfloor + \\\\lfloor b \\\\rfloor = 7 + 2 = 9."
+  }
+]
